@@ -117,6 +117,7 @@ def run_benchmark(config: Dict[str, Any], mode: str) -> Dict[str, Any]:
     tool_name_count = 0
     exact_ast_count = 0
 
+    total = len(eval_rows)
     for idx, row in enumerate(eval_rows):
         prompt = format_prompt(row, tokenizer)
         inputs = tokenizer(prompt, return_tensors="pt").to(device)
@@ -152,6 +153,15 @@ def run_benchmark(config: Dict[str, Any], mode: str) -> Dict[str, Any]:
                 "exact_ast_match": exact_ast_match,
             }
         )
+
+        done = idx + 1
+        if done % 10 == 0 or done == total:
+            print(
+                f"[eval:{mode}] {done}/{total} done "
+                f"(valid_json={valid_json_count}/{done}, "
+                f"exact_ast={exact_ast_count}/{done})",
+                flush=True,
+            )
 
     total = len(eval_rows)
     return {
