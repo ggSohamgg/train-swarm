@@ -6,10 +6,10 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from unsloth import FastLanguageModel
 from datasets import Dataset
 from transformers import TrainingArguments
 from trl import SFTTrainer
-from unsloth import FastLanguageModel
 
 
 def load_config(config_path: str = "config.yaml") -> dict[str, Any]:
@@ -87,7 +87,7 @@ def main(config_path: str = "config.yaml") -> None:
 
     trainer = SFTTrainer(
         model=model,
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         train_dataset=dataset,
         dataset_text_field="text",
         max_seq_length=max_seq_length,
