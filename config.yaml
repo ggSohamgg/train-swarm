@@ -1,0 +1,35 @@
+base_model: "unsloth/Llama-3.2-1B-Instruct"
+dataset_name: "Salesforce/xlam-function-calling-60k"
+train_samples: 1500
+eval_samples: 200
+max_seq_length: 768
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  max_steps: 100
+  learning_rate: 2e-4
+  warmup_steps: 10
+  fp16: true
+  output_dir: "outputs/llama-1b-fc-lora"
+
+paths:
+  train_file: "data/train.jsonl"
+  eval_file: "data/eval.jsonl"
+  train_loss_file: "results/train_loss.json"
+  baseline_metrics: "results/baseline_metrics.json"
+  finetuned_metrics: "results/finetuned_metrics.json"
+  report_file: "results/comparison_report.md"

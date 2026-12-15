@@ -1,0 +1,7 @@
+unsloth
+datasets
+pyyaml
+trl
+transformers
+accelerate
+bitsandbytes
